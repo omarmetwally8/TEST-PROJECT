@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Cennet Cinarcik Materials Tracker",
+  "description": "A dashboard to track construction material usage, including financial values in multiple currencies (USD, TRY) and languages (EN, TR, AR). Users can enter consumed quantities, view progress, and generate detailed or summary reports.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cennet Cinarcik Materials Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom scrollbar for a better look */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #2d3748; /* gray-800 */
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4a5568; /* gray-600 */
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #718096; /* gray-500 */
+      }
+    </style>
+    <style media="print">
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      /* Hide everything by default */
+      body * {
+        visibility: hidden;
+      }
+      /* Show our printable container and its contents */
+      .printable-area, .printable-area * {
+        visibility: visible;
+      }
+      /* Position the printable area to take over the whole page */
+      .printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: none !important;
+        background: white !important;
+        color: black !important;
+      }
+      /* Hide the interactive on-screen header */
+      .no-print {
+        display: none !important;
+      }
+      /* Styles for the print-only header */
+      .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 2rem;
+        color: black !important;
+      }
+      .print-header h1 {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      .print-header h2 {
+        font-size: 20px;
+        font-weight: normal;
+        margin-bottom: 1rem;
+      }
+      .print-header p {
+        font-size: 12px;
+        color: #555 !important;
+      }
+      .print-header hr {
+        margin: 1rem 0;
+        border-top: 1px solid #ccc;
+      }
+      .printable-area main {
+        overflow: visible !important;
+        padding: 10px !important;
+      }
+      .printable-area h1, .printable-area h2, .printable-area h3, .printable-area p, .printable-area span, .printable-area th, .printable-area td, .printable-area div {
+        color: black !important;
+        background: transparent !important;
+      }
+      .printable-area section {
+        page-break-inside: avoid;
+        border: 1px solid #ddd !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 1rem !important;
+      }
+      .printable-area table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+      .printable-area th, .printable-area td {
+        border: 1px solid #ccc !important;
+        padding: 4px;
+      }
+      .printable-area thead {
+        background-color: #f2f2f2 !important;
+        display: table-header-group;
+      }
+      .printable-area .font-mono {
+        font-family: 'Courier New', Courier, monospace;
+      }
+      .printable-area .w-full.bg-slate-700 {
+        background-color: #e0e0e0 !important;
+        border: 1px solid #ccc;
+      }
+      .printable-area .h-2\\.5.rounded-full {
+        background-image: none !important;
+        background-color: #666 !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-900 text-white antialiased">
+    <div id="root"></div>
+    <script>
+      // Force cache-busting by dynamically creating and injecting the script tag.
+      // This is a more robust method than just appending a query parameter to a static tag,
+      // ensuring the browser always fetches the latest version of the application code.
+      (function() {
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = `/index.tsx?v=${Date.now()}`;
+        document.body.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>
